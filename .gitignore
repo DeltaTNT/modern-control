@@ -1,0 +1,4 @@
+test/
+deploy.sh
+*.swp
+.DS_Store
