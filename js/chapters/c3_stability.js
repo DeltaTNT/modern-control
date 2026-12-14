@@ -120,7 +120,7 @@
       },
       frame() {
         U.pose('a', sim.x); U.forceArrow('u', sim.x[0], sim.u, 0.03);
-        const ev = LA.eig(LA.sub(Mo.A, LA.mul(Mo.B, [lastK])));
+        const ev = LA.eig(LA.sub(Mo.A, LA.mul(Mo.B, [K])));
         const st = ev.every((z) => z.re < -1e-6) ? ['渐近稳定', COL.GREEN] : ev.some((z) => z.re > 1e-6) ? ['不稳定', COL.RED] : ['临界稳定', COL.YELLOW];
         A.hud(`<div class="hcard" style="border-color:${st[1]}"><h4 style="color:${st[1]}">${st[0]}</h4><div class="hrow"><span>角度 <b class="c-o">${U.sgn(U.deg(sim.x[2]), 2)}°</b></span><span>推力 <b class="c-r">${U.sgn(sim.u, 1)} 牛</b></span></div></div>`);
         ch.draw();
